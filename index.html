@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Page title shown in browser tab -->
+    <title>Studies and Activities Log</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!--HEADER-->
+    <!-- The header contains the site title and the navigation bar -->
+    <header>
+        <h1>Studies and Actvities Logger</h1>
+        <p class="tagline">Logging my daily studies and activities</p>
+
+        <!-- Navigation bar with links that jump to sections using IDs -->
+        <nav>
+            <ul>
+                <li><a href="#about">About Me</a></li>
+                <li><a href="#subjects">Subjects & Activities</a></li>
+                <li><a href="#log">Studies & Activities Log</a></li>
+                <li><a href="#progress">Progress Summary</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main content, everything below the title and nav bar (About Me, My Subjects, Study Log, Progress Summary)-->
+    <main>
+
+        <!--section 1 About me-->
+        <!-- A brief personal introduction section -->
+        <section id="about">
+            <h2>About Me</h2>
+            <div class="about-card">
+                <p>My name is Dilan Hemn a third year software engineering student at the University of Kurdistan Hawler </p>
+                <p>This page serves as both a way to display my html and css skills while completing a mini project and also a way to log and keep track of daily studies and activities</p>
+            </div>
+        </section>
+
+        <!--section 2 (Subjects and activities info)-->
+        <section id="subjects">
+            <h2>Subjects and Activities</h2>
+
+            <!--tab button's using js were added in order to be able to switch between each of the subjects/activities and keep it composed and organized while not clumping information of each one if they were to be displayed together  -->
+            <div class="tab-buttons">
+                <!--  -->
+                <button class="tab-btn active-btn" onclick="showSubject('subject1', this)">Subject/Activity 1</button>
+                <button class="tab-btn" onclick="showSubject('subject2', this)">Subject/Activity 2</button>
+                <button class="tab-btn" onclick="showSubject('subject3', this)">Subject/Activity 3</button>
+            </div>
+
+            <!-- Subjects and Activities tabs with descriptions -->
+
+            <!-- ---- Subject/activity Panel 1 (shown by default on landing) ---- -->
+            <div id="subject1" class="subject-panel active-panel">
+                <article class="subject-card">
+                    <h3>Software Testing</h3>
+                    <p><strong>What I am learning:</strong> Software Testing is the process any program developed either personally or as a team, goes through to ensure all required functions work as needed and to find any unexpected vulnrabilities. </p>
+                    <p><strong>Why I am studying it:</strong> As a software engineer it is expected that I have skills in software testing or atleast am knowledgeable about it and it is also a module of mine.</p>
+                    <p><strong>How I revise:</strong> Currently in my module I along with 3 classmates have been assigned a project of testing a chosen software, along with actually making test cases and testing hands on I also have to report on my progress.</p>
+                </article>
+            </div>
+
+            <!-- ---- Subject/ activity Panel 2 (shown on click by default) ---- -->
+            <div id="subject2" class="subject-panel">
+                <article class="subject-card">
+                    <h3></h3>
+                    <p><strong>What I am learning:</strong> [Describe the topic or skill]</p>
+                    <p><strong>Why I am studying it:</strong> [Explain your reason or goal]</p>
+                    <p><strong>How I practise:</strong> [Describe your revision method]</p>
+                </article>
+            </div>
+
+            <!-- ---- Subject/activity Panel 3 (shown on click by default) ---- -->
+            <div id="subject3" class="subject-panel">
+                <article class="subject-card">
+                    <h3>[Subject Name 3]</h3>
+                    <p><strong>What I am learning:</strong> [Describe the topic or skill]</p>
+                    <p><strong>Why I am studying it:</strong> [Explain your reason or goal]</p>
+                    <p><strong>How I practise:</strong> [Describe your revision method]</p>
+                </article>
+            </div>
+
+        </section>
+
+        <!-- ========== SECTION 3: STUDY LOG ========== -->
+        <section id="log">
+            <h2>Study Log</h2>
+            <p class="section-intro">Below is my recorded study activity over three consecutive days.</p>
+
+            <!-- Tab buttons — clicking each one shows that day's entries -->
+            <div class="tab-buttons">
+                <button class="tab-btn active-btn" onclick="showDay('day1', this)">Day 1</button>
+                <button class="tab-btn" onclick="showDay('day2', this)">Day 2</button>
+                <button class="tab-btn" onclick="showDay('day3', this)">Day 3</button>
+            </div>
+
+            <!-- Day 1 Panel (shown by default on landing page)-->
+            <div id="day1" class="day-panel active-panel">
+                <h3 class="day-title">Day 1 — 5/8/2026</h3>
+
+                <!-- Each log entry is one study activity on that day -->
+                <div class="log-entry">
+                    <h4>Software Testing</h4>
+                    <p>As a part of my ongoing project I am assigned the role of functional testing and I arranged some test cases today to test on the Inventory Management System we chose to test. My functional tests consist of trying out edge cases and valid/invalid inputs in </p>
+                </div>
+
+                <!-- Photo Grid — click any photo to view it full size -->
+                <!-- To add a photo: set src="your-filename.jpg" and update the alt/caption text -->
+                <div class="photo-grid-section">
+                    <h4 class="photo-grid-title">Photos and Evidence</h4>
+                    <div class="photo-grid">
+                        <div class="photo-item" onclick="openLightbox(this)">
+                            <img src="images/testcases.png" alt="Day 1 — Photo 1">
+                            <span class="photo-placeholder-text">Add photo</span>
+                            <span class="photo-caption">Test Cases 1</span>
+                        </div>
+                        <div class="photo-item" onclick="openLightbox(this)">
+                            <img src="images/testcases1.png" alt="Day 1 — Photo 2">
+                            <span class="photo-placeholder-text">Add photo</span>
+                            <span class="photo-caption">Test Cases 2</span>
+                        </div>
+                        <div class="photo-item" onclick="openLightbox(this)">
+                            <img src="images/cat added.png" alt="Day 1 — Photo 3">
+                            <span class="photo-placeholder-text">Add photo</span>
+                            <span class="photo-caption">Example of testing adding a category as a test case</span>
+                        </div>
+                        <div class="photo-item" onclick="openLightbox(this)">
+                            <img src="images/adding existing.png" alt="Day 1 — Photo 3">
+                            <span class="photo-placeholder-text">Add photo</span>
+                            <span class="photo-caption">Example of testing adding a existing category as a test case</span>
+                        </div>
+                        <div class="photo-item" onclick="openLightbox(this)">
+                            <img src="images/adding with missing name.png" alt="Day 1 — Photo 3">
+                            <span class="photo-placeholder-text">Add photo</span>
+                            <span class="photo-caption">Example of testing adding a category with a missing name as a test case</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <!-- End Day 1 -->
+
+            <!-- ---- Day 2 Panel (hidden by default) ---- -->
+            <div id="day2" class="day-panel">
+                <h3 class="day-title">Day 2 — 5/9/2026</h3>
+
+                <!-- Each log entry is one study activity on that day -->
+                <div class="log-entry">
+                    <h4>Software Testing</h4>
+                    <p>As a part of my ongoing project I am assigned the role of functional testing and I arranged some test cases today to test on the Inventory Management System we chose to test. My functional tests consist of trying out edge cases and valid/invalid inputs in </p>
+                </div>
+
+                <!-- Photo Grid — click any photo to view it full size -->
+                <!-- To add a photo: set src="your-filename.jpg" and update the alt/caption text -->
+                <div class="photo-grid-section">
+                    <h4 class="photo-grid-title">Photos and Evidence</h4>
+                    <div class="photo-grid">
+                        <div class="photo-item" onclick="openLightbox(this)">
+                            <img src="images/testcases.png" alt="Day 2 — Photo 1">
+                            <span class="photo-placeholder-text">Add photo</span>
+                            <span class="photo-caption">Test Cases 1</span>
+                        </div>
+                        <div class="photo-item" onclick="openLightbox(this)">
+                            <img src="images/testcases1.png" alt="Day 2 — Photo 2">
+                            <span class="photo-placeholder-text">Add photo</span>
+                            <span class="photo-caption">Test Cases 2</span>
+                        </div>
+                        <div class="photo-item" onclick="openLightbox(this)">
+                            <img src="images/cat added.png" alt="Day 2 — Photo 3">
+                            <span class="photo-placeholder-text">Add photo</span>
+                            <span class="photo-caption">Example of testing adding a category as a test case</span>
+                        </div>
+                        <div class="photo-item" onclick="openLightbox(this)">
+                            <img src="images/adding existing.png" alt="Day 2 — Photo 4">
+                            <span class="photo-placeholder-text">Add photo</span>
+                            <span class="photo-caption">Example of testing adding a existing category as a test case</span>
+                        </div>
+                        <div class="photo-item" onclick="openLightbox(this)">
+                            <img src="images/adding with missing name.png" alt="Day 2 — Photo 5">
+                            <span class="photo-placeholder-text">Add photo</span>
+                            <span class="photo-caption">Example of testing adding a category with a missing name as a test case</span>
+                        </div>
+                        <div class="photo-item" onclick="openLightbox(this)">
+                            <img src="images/Environment.jpeg" alt="Day 1 — Photo 6">
+                            <span class="photo-placeholder-text">Add photo</span>
+                            <span class="photo-caption">Photo of my working Environment</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <!-- End Day 2 -->
+
+            <!-- ---- Day 3 Panel (hidden by default) ---- -->
+            <div id="day3" class="day-panel">
+                <h3 class="day-title">Day 3 — [Date]</h3>
+
+                <div class="log-entry">
+                    <h4>[Subject Name]</h4>
+                    <p>[Describe what you studied or practised today]</p>
+                </div>
+
+                <!-- Photo Grid — click any photo to view it full size -->
+                <div class="photo-grid-section">
+                    <h4 class="photo-grid-title">Photos &amp; Evidence</h4>
+                    <div class="photo-grid">
+                        <div class="photo-item" onclick="openLightbox(this)">
+                            <img src="" alt="Day 3 — Photo 1">
+                            <span class="photo-placeholder-text">Add photo</span>
+                            <span class="photo-caption">Photo 1</span>
+                        </div>
+                        <div class="photo-item" onclick="openLightbox(this)">
+                            <img src="" alt="Day 3 — Photo 2">
+                            <span class="photo-placeholder-text">Add photo</span>
+                            <span class="photo-caption">Photo 2</span>
+                        </div>
+                        <div class="photo-item" onclick="openLightbox(this)">
+                            <img src="" alt="Day 3 — Photo 3">
+                            <span class="photo-placeholder-text">Add photo</span>
+                            <span class="photo-caption">Photo 3</span>
+                        </div>
+                        <div class="photo-item" onclick="openLightbox(this)">
+                            <img src="" alt="Day 3 — Photo 4">
+                            <span class="photo-placeholder-text">Add photo</span>
+                            <span class="photo-caption">Photo 4</span>
+                        </div>
+                        <div class="photo-item" onclick="openLightbox(this)">
+                            <img src="" alt="Day 3 — Photo 5">
+                            <span class="photo-placeholder-text">Add photo</span>
+                            <span class="photo-caption">Photo 5</span>
+                        </div>
+                        <div class="photo-item" onclick="openLightbox(this)">
+                            <img src="" alt="Day 3 — Photo 6">
+                            <span class="photo-placeholder-text">Add photo</span>
+                            <span class="photo-caption">Photo 6</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <!-- End Day 3 -->
+
+        </section>
+
+        <!--section 4 progres summary-->
+        <!-- A reflection section explaining overall learning progress -->
+        <section id="progress">
+            <h2>Progress Summary</h2>
+
+            <!-- Three summary cards displayed using flexbox -->
+            <div class="summary-flex">
+
+                <div class="summary-card">
+                    <h3>Most Improved</h3>
+                    <!-- Replace with your own reflection -->
+                    <p>[Which subject or skill improved the most? Why do you think that is?]</p>
+                </div>
+
+                <div class="summary-card">
+                    <h3>Challenges Faced</h3>
+                    <p>[What difficulties did you encounter while studying? What was hard to understand?]</p>
+                </div>
+
+                <div class="summary-card">
+                    <h3>Future Plans</h3>
+                    <p>[What do you plan to focus on or improve in your upcoming study sessions?]</p>
+                </div>
+
+            </div>
+            <!-- End summary-flex -->
+
+        </section>
+
+    </main>
+    <!-- End of main content -->
+
+    <!-- ========== FOOTER ========== -->
+    <!-- Footer with your name and course info -->
+    <footer>
+        <p>[Your Name] &mdash; CS304 Web Technologies &mdash; [Year]</p>
+        <p>Personal Study &amp; Revision Tracker</p>
+    </footer>
+
+    <!-- ========== LIGHTBOX MODAL ========== -->
+    <div id="lightbox" class="lightbox-overlay" onclick="closeLightbox()">
+        <div class="lightbox-content" onclick="event.stopPropagation()">
+            <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+            <img id="lightbox-img" src="" alt="">
+            <p id="lightbox-caption"></p>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT FOR TABS -->
+    <!-- These functions show/hide the subject and day panels when a tab button is clicked -->
+    <script>
+        /* showSubject: hides all subject panels, then shows the one that was clicked */
+        function showSubject(panelId, clickedBtn) {
+            /* Hide all subject panels */
+            var panels = document.querySelectorAll('.subject-panel');
+            for (var i = 0; i < panels.length; i++) {
+                panels[i].classList.remove('active-panel');
+            }
+            /* Remove active style from all subject tab buttons */
+            var buttons = document.querySelectorAll('#subjects .tab-btn');
+            for (var i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove('active-btn');
+            }
+            /* Show the chosen panel and highlight its button */
+            document.getElementById(panelId).classList.add('active-panel');
+            clickedBtn.classList.add('active-btn');
+        }
+
+        /* showDay: hides all day panels, then shows the one that was clicked */
+        function showDay(panelId, clickedBtn) {
+            /* Hide all day panels */
+            var panels = document.querySelectorAll('.day-panel');
+            for (var i = 0; i < panels.length; i++) {
+                panels[i].classList.remove('active-panel');
+            }
+            /* Remove active style from all day tab buttons */
+            var buttons = document.querySelectorAll('#log .tab-btn');
+            for (var i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove('active-btn');
+            }
+            /* Show the chosen panel and highlight its button */
+            document.getElementById(panelId).classList.add('active-panel');
+            clickedBtn.classList.add('active-btn');
+        }
+
+        /* openLightbox: opens the full-size image overlay when a photo is clicked */
+        function openLightbox(el) {
+            var img = el.querySelector('img');
+            var src = img.getAttribute('src');
+            if (!src) return; /* do nothing if no image has been added yet */
+            var caption = el.querySelector('.photo-caption').textContent;
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox-caption').textContent = caption;
+            document.getElementById('lightbox').classList.add('open');
+        }
+
+        /* closeLightbox: hides the overlay */
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('open');
+        }
+
+        /* Close lightbox with the Escape key */
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeLightbox();
+        });
+    </script>
+
+</body>
+</html>

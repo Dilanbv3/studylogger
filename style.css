@@ -1,0 +1,421 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* box model: padding included in width */
+}
+
+
+body {
+    font-family: Georgia, serif;
+    background-color: #f4f6f9;
+    color: #2d2d2d;
+    line-height: 1.7;
+}
+
+/* Header */
+header {
+    background-color: #2c6fad;
+    color: #ffffff;
+    text-align: center;
+    padding: 30px 20px 0 20px;
+}
+
+header h1 {
+    font-family: 'Trebuchet MS', sans-serif;
+    font-size: 2.2rem;
+    margin-bottom: 6px;
+}
+
+header .tagline {
+    font-size: 1rem;
+    color: #d0e4f7;
+    margin-bottom: 20px;
+}
+
+/* nav bar*/
+nav {
+    background-color: #1a4f80; /* slightly darker than header */
+    padding: 10px 0;
+    margin-top: 10px;
+}
+
+/* arrange the buttons */
+nav ul {
+    list-style: none;
+    display: flex;          
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;          
+}
+
+nav ul li a {
+    color: #ffffff;
+    text-decoration: none;
+    font-family: 'Trebuchet MS', sans-serif;
+    font-size: 0.95rem;
+    padding: 6px 12px;
+    border-radius: 4px;
+}
+
+/* Highlight the nav link on hover to signify that the mouse is on it */
+nav ul li a:hover {
+    background-color: #f0a500;
+    color: #1a1a1a;
+}
+
+/* MAIN */
+main {
+    max-width: 1100px;
+    margin: 0 auto;       /* centres the content horizontally */
+    padding: 40px 20px;
+}
+
+/* Section spacing */
+section {
+    margin-bottom: 60px;
+}
+
+/* Section headings */
+section h2 {
+    font-family: 'Trebuchet MS', sans-serif;
+    font-size: 1.7rem;
+    color: #2c6fad;
+    /* orange lines under each of the section headings */
+    border-bottom: 4px solid #f0a500; 
+    padding-bottom: 8px;
+    margin-bottom: 24px;
+}
+
+/* one line desc under the title */
+.section-intro {
+    color: #666666;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+}
+
+/*  SECTION 1 — ABOUT ME */
+.about-card {
+    background-color: #ffffff;
+    border-left: 5px solid #f0a500; /* orange line on the left of the border */
+    padding: 20px 24px;
+    border-radius: 6px;
+    
+}
+
+.about-card p {
+    /* adds appropriate spacing on between the bottom and the text */
+    margin-bottom: 10px; 
+}
+
+/* SECTION 2 — SUBJECTS (GRID)*/
+
+/* Grid layout: 3 equal columns */
+.subjects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 equal columns */
+    gap: 30px;
+}
+
+/* Each subject card */
+.subject-card {
+    background-color: #ffffff;
+    border: 1px solid #dde3ec;
+    border-top: 4px solid #2c6fad; /* coloured top border line */
+    border-radius: 6px;
+    padding: 20px;
+    
+}
+
+.subject-card h3 {
+    font-family: 'Trebuchet MS', sans-serif;
+    color: #2c6fad;
+    margin-bottom: 12px;
+    font-size: 1.1rem;
+}
+
+.subject-card p {
+    margin-bottom: 8px;
+    font-size: 0.93rem;
+    color: #2d2d2d;
+}
+
+/*SECTION 3 — STUDY LOG (FLEXBOX)*/
+
+
+/* Day heading bar */
+.day-title {
+    background-color: #2c6fad;
+    color: #ffffff;
+    font-family: 'Trebuchet MS', sans-serif;
+    padding: 10px 14px;
+    border-radius: 6px 6px 0 0; /* rounded top corners only */
+    font-size: 1rem;
+    margin-bottom: 12px;
+}
+
+/* Individual log entry within a day */
+.log-entry {
+    background-color: #ffffff;
+    border: 1px solid #dde3ec;
+    border-radius: 6px;
+    padding: 14px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+
+.log-entry h4 {
+    color: #f0a500;
+    font-family: 'Trebuchet MS', sans-serif;
+    margin-bottom: 6px;
+    font-size: 1rem;
+}
+
+.log-entry p {
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+}
+
+/* PHOTO GRID (Study Log)*/
+
+.photo-grid-section {
+    margin-top: 16px;
+}
+
+.photo-grid-title {
+    color: #2c6fad;
+    font-family: 'Trebuchet MS', sans-serif;
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+}
+
+/* 3-column responsive grid */
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+/* Each photo cell */
+.photo-item {
+    position: relative;
+    background-color: #e8edf5;
+    border: 2px dashed #b0bdd4;
+    border-radius: 6px;
+    overflow: hidden;
+    cursor: pointer;
+    aspect-ratio: 4 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+}
+
+.photo-item:hover {
+    border-color: #2c6fad;
+    box-shadow: 0 4px 12px rgba(44, 111, 173, 0.25);
+    transform: scale(1.02);
+}
+
+/* The actual photo — fills the cell, sits above the placeholder text */
+.photo-item img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    z-index: 1;
+}
+
+/* "Add photo" text shown when the cell is empty */
+.photo-placeholder-text {
+    font-size: 0.8rem;
+    color: #999999;
+    font-style: italic;
+    text-align: center;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Caption bar revealed on hover — sits above the image */
+.photo-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.55);
+    color: #ffffff;
+    font-size: 0.78rem;
+    padding: 5px 8px;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.photo-item:hover .photo-caption {
+    opacity: 1;
+}
+
+/* ================================================
+   LIGHTBOX OVERLAY
+   ================================================ */
+
+.lightbox-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.88);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox-overlay.open {
+    display: flex;
+}
+
+.lightbox-content {
+    position: relative;
+    max-width: 90vw;
+    max-height: 90vh;
+    text-align: center;
+}
+
+.lightbox-content img {
+    max-width: 100%;
+    max-height: 80vh;
+    border-radius: 6px;
+    display: block;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+}
+
+.lightbox-close {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 2.2rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 6px;
+}
+
+.lightbox-close:hover {
+    color: #f0a500;
+}
+
+#lightbox-caption {
+    color: #cccccc;
+    margin-top: 10px;
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+/* ================================================
+   SECTION 4 — PROGRESS SUMMARY (FLEXBOX)
+   ================================================ */
+
+/* Three summary cards in a row */
+.summary-flex {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.summary-card {
+    flex: 1;
+    min-width: 200px;
+    background-color: #ffffff;
+    border-radius: 6px;
+    padding: 20px;
+    border-bottom: 4px solid #f0a500; /* accent on the bottom */
+    box-shadow: 0 2px 6px rgba(0,0,0,0.07);
+}
+
+.summary-card h3 {
+    font-family: 'Trebuchet MS', sans-serif;
+    color: #2c6fad;
+    margin-bottom: 10px;
+    font-size: 1rem;
+}
+
+.summary-card p {
+    font-size: 0.92rem;
+    color: #2d2d2d;
+}
+
+/* ================================================
+   TAB BUTTONS (used in Subjects and Study Log)
+   ================================================ */
+
+/* Row of tab buttons sitting below the section heading */
+.tab-buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+/* Each tab button */
+.tab-btn {
+    background-color: #ffffff;
+    color: #2c6fad;
+    border: 2px solid #2c6fad;
+    padding: 8px 20px;
+    border-radius: 4px;
+    font-family: 'Trebuchet MS', sans-serif;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+/* Active (selected) tab button */
+.tab-btn.active-btn {
+    background-color: #2c6fad;
+    color: #ffffff;
+}
+
+/* Hover state on inactive tab buttons */
+.tab-btn:hover {
+    background-color: #f0a500;
+    border-color: #f0a500;
+    color: #1a1a1a;
+}
+
+/* ---- Subject panels ---- */
+/* Hidden by default */
+.subject-panel {
+    display: none;
+}
+
+/* The active panel is shown */
+.subject-panel.active-panel {
+    display: block;
+}
+
+/* ---- Day panels ---- */
+/* Hidden by default */
+.day-panel {
+    display: none;
+}
+
+/* The active panel is shown */
+.day-panel.active-panel {
+    display: block;
+}
+
+/* ================================================
+   FOOTER
+   ================================================ */
+footer {
+    background-color: #2c6fad;
+    color: #c8ddf0;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.88rem;
+    line-height: 1.8;
+}
